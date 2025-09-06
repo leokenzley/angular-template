@@ -1,0 +1,39 @@
+<div class="layout-topbar">
+        <div class="layout-topbar-logo-container">
+            <button class="layout-menu-button layout-topbar-action" (click)="layoutService.onMenuToggle()">
+                <i class="pi pi-bars"></i>
+            </button>
+            <a class="layout-topbar-logo" routerLink="/">
+                <img src="assets/images/sizeoflogo.svg" alt="Logo" class="logo-image" style="width: 120px;" *ngIf="!isDarkMode()"/>
+                <img src="assets/images/sizeoflogo-white.svg" alt="Logo" class="logo-image" style="width: 120px;" *ngIf="isDarkMode()"/>
+            </a>
+        </div>
+
+        <div class="layout-topbar-actions">
+            <div class="layout-config-menu">
+                <button type="button" class="layout-topbar-action" (click)="toggleDarkMode()">
+                    <i [ngClass]="{ 'pi ': true, 'pi-moon': layoutService.isDarkTheme(), 'pi-sun': !layoutService.isDarkTheme() }"></i>
+                </button>
+                <app-configurator/>
+            </div>
+            <div class="layout-topbar-menu hidden lg:block">
+                <div class="layout-topbar-menu-content">
+                    <button type="button" class="layout-topbar-action" (click)="openConfirmation()">
+                        <i class="pi pi-user"></i>
+                        <span>Profile</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p-dialog header="Sair da aplicação" [(visible)]="displayConfirmation" [style]="{ width: '350px' }" [modal]="true">
+        <div class="flex items-center justify-center">
+            <i class="pi pi-exclamation-triangle mr-4" style="font-size: 2rem"> </i>
+            <span>Você realmente deseja sair?</span>
+        </div>
+        <ng-template #footer>
+            <p-button label="Sair" icon="pi pi-check" (click)="logoutConfirmation()" severity="danger" outlined autofocus />
+            <p-button label="Cancelar" icon="pi pi-times" (click)="cancelLogoutConfirmation()" text severity="secondary" />
+        </ng-template>
+    </p-dialog>
