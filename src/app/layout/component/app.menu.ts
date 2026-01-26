@@ -23,6 +23,10 @@ export class AppMenu {
             {
                 label: 'Home',
                 items: [{ label: 'Home', icon: 'pi pi-fw pi-home', routerLink: ['/'] }]
+            },
+            {
+                label: 'Configuration',
+                items: [{ label: 'System', icon: 'pi pi-fw pi-user-plus', routerLink: ['/system'] }]
             }
         ]
     }

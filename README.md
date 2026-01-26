@@ -1,2 +1,2 @@
 # angular-template
-Template Angular inicial 16
+Template Angular inicial 20

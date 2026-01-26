@@ -6,11 +6,12 @@ import { AppSidebar } from './app.sidebar';
 import { AppFooter } from './app.footer';
 import { LayoutService } from '../service/layout.service';
 import { CustomTopbar } from './so-topbar/custom-topbar/custom-topbar';
+import { ToastModule } from 'primeng/toast';
 
 @Component({
     selector: 'app-layout',
     standalone: true,
-    imports: [CommonModule, CustomTopbar, AppSidebar, RouterModule, AppFooter],
+    imports: [CommonModule, CustomTopbar, AppSidebar, RouterModule, AppFooter, ToastModule],
     template: `<div class="layout-wrapper" [ngClass]="containerClass">
         <custom-topbar></custom-topbar>
         <app-sidebar></app-sidebar>

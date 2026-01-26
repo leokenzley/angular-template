@@ -7,7 +7,7 @@ import { providePrimeNG } from 'primeng/config';
 import { appRoutes } from './app.routes';
 import { KeycloakService } from '@/security/keycloak.service';
 import { HttpTokenInterceptor } from '@/interceptors/http-token.interceptor';
-
+import { MessageService, ConfirmationService } from 'primeng/api';
 
 export const appConfig: ApplicationConfig = {
     providers: [
@@ -20,12 +20,14 @@ export const appConfig: ApplicationConfig = {
             deps: [KeycloakService],
             useFactory: kcFactory,
             multi: true
-            },
-            {
-      provide: HTTP_INTERCEPTORS,
-      useClass: HttpTokenInterceptor,
-      multi: true, // sempre true para não sobrescrever outros interceptors
-    }
+        },
+        {
+            provide: HTTP_INTERCEPTORS,
+            useClass: HttpTokenInterceptor,
+            multi: true, // sempre true para não sobrescrever outros interceptors
+        },
+        MessageService,
+        ConfirmationService
     ]
 };
 

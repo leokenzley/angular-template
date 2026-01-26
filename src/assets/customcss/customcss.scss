@@ -1,0 +1,36 @@
+/* BASE */
+.p-datatable .p-datatable-thead>tr>th.custom-table-header,
+.p-datatable .p-datatable-thead>tr>th.custom-table-header.p-sortable-column,
+.p-datatable .p-datatable-thead>tr>th.custom-table-header.p-sortable-column.p-highlight {
+    background-color: var(--primary-color);
+    color: #ffffff;
+
+    --p-datatable-header-cell-color: #ffffff;
+    --p-datatable-header-cell-background: var(--primary-color);
+}
+
+/* HOVER */
+.p-datatable .p-datatable-thead>tr>th.custom-table-header:hover,
+.p-datatable .p-datatable-thead>tr>th.custom-table-header.p-sortable-column:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+
+    --p-datatable-header-cell-hover-color: #ffffff;
+    --p-datatable-header-cell-hover-background: var(--primary-color);
+}
+
+/* COLUNA ORDENADA */
+.p-datatable .p-datatable-thead>tr>th.custom-table-header[aria-sort] {
+    background-color: var(--primary-color);
+    color: #ffffff;
+
+    --p-highlight-color: #ffffff;
+    --p-highlight-bg: var(--primary-color);
+}
+
+/* ÍCONE DE SORT */
+.p-datatable .p-datatable-thead>tr>th.custom-table-header .p-datatable-sort-icon,
+.p-datatable .p-datatable-thead>tr>th.custom-table-header .p-sortable-column-icon {
+    color: #ffffff;
+    fill: currentColor;
+}

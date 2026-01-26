@@ -1,0 +1,13 @@
+<p-toast></p-toast>
+<p-confirmdialog></p-confirmdialog>
+<div class="card">
+    <div class="font-semibold text-xl mb-4">{{pageTile}}</div>
+    <p>Use this page to maintain systems.</p>
+
+    <app-tb-system (editSystem)="onEditSystem($event)" (deleteSystem)="onDeleteSystem($event)"></app-tb-system>
+
+    <app-modal-form-system [visible]="showEditModalForm" [system]="system" (close)="onCloseModal()" />
+
+    <app-dialog-delete-system [visible]="showDeleteDialog" [system]="system"
+        (close)="onCloseModal()"></app-dialog-delete-system>
+</div>

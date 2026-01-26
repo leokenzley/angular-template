@@ -37,7 +37,7 @@ import { ButtonModule } from 'primeng/button';
                         />
                     </g>
                 </svg>
-                <span>SizeOf - Technology</span>
+                <span>KMFA - Service</span>
             </a>
         </div>
 
@@ -101,7 +101,7 @@ export class AppTopbar {
     items!: MenuItem[];
     displayConfirmation: boolean = false;
     display = false
-    constructor(public layoutService: LayoutService, private _keycloakService: KeycloakService) {}
+    constructor(public layoutService: LayoutService, private _keycloakService: KeycloakService) { }
 
     toggleDarkMode() {
         this.layoutService.layoutConfig.update((state) => ({ ...state, darkTheme: !state.darkTheme }));
@@ -112,7 +112,7 @@ export class AppTopbar {
     }
 
     logoutConfirmation() {
-       this._keycloakService.logout();
+        this._keycloakService.logout();
     }
 
 
@@ -120,7 +120,7 @@ export class AppTopbar {
         this.display = false;
     }
 
-    cancelLogoutConfirmation(){
+    cancelLogoutConfirmation() {
         this.displayConfirmation = false;
     }
 }

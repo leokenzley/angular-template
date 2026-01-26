@@ -1,0 +1,67 @@
+<p-table [value]="systemsPage()?.content ?? []" [paginator]="true" [rows]="rows" [showCurrentPageReport]="true"
+    [first]="first" [tableStyle]="{ 'min-width': '50rem' }"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" (onPage)="pageChange($event)"
+    [rowsPerPageOptions]="[1, 10, 25, 50]" showGridlines [lazy]="true" (onLazyLoad)="loadSystems($event)">
+    <ng-template #header>
+        <tr>
+            <th pSortableColumn="id" style="width:5%" class="custom-table-header">
+                <div class="flex items-center justify-center gap-2">
+                    <p-sortIcon field="id" />
+                </div>
+            </th>
+            <th pSortableColumn="name" style="width:15%" class="custom-table-header">
+                <div class="flex items-center justify-center gap-2">
+                    System
+                    <p-sortIcon field="name" />
+                </div>
+            </th>
+            <th pSortableColumn="clientId" style="width:25%" class="custom-table-header">
+                <div class="flex items-center justify-center gap-2">
+                    Client ID
+                    <p-sortIcon field="clientId" />
+                </div>
+            </th>
+            <th pSortableColumn="status" style="width:25%" class="custom-table-header">
+                <div class="flex items-center justify-center gap-2">
+                    Status
+                    <p-sortIcon field="status" />
+                </div>
+            </th>
+            <th class="custom-table-header"></th>
+        </tr>
+    </ng-template>
+    <ng-template #body let-system>
+        <tr>
+            <td class="text-center">
+                <div class="flex items-center justify-center">
+                    {{ system.id }}
+                </div>
+            </td>
+            <td class="text-center">
+                <div class="flex items-center justify-center">
+                    {{ system.name }}
+                </div>
+            </td>
+            <td class="text-center">
+                <div class="flex items-center justify-center">
+                    {{ system.clientId }}
+                </div>
+            </td>
+            <td class="text-center">
+                <div class="flex items-center justify-center">
+                    <app-default-status-component [status]="system.status"></app-default-status-component>
+                </div>
+            </td>
+            <td class="text-center">
+                <div class="flex items-center justify-center">
+                    <div class="flex justify-center flex-wrap gap-4 mb-6">
+                        <p-button icon="pi pi-check" [rounded]="true"
+                            (click)="onEdit(system); $event.stopPropagation()" />
+                        <p-button icon="pi pi-trash" [rounded]="true"
+                            (click)="onDelete(system); $event.stopPropagation()" />
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

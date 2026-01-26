@@ -1,0 +1,13 @@
+<ng-container [ngSwitch]="status">
+    <p *ngSwitchCase="StatusEnum.A">
+        <i class="pi pi-thumbs-up-fill" style="color: green"></i>
+    </p>
+
+    <p *ngSwitchCase="StatusEnum.I">
+        <i class="pi pi-thumbs-down-fill" style="color: rgb(227, 5, 5)"></i>
+    </p>
+
+    <p *ngSwitchCase="StatusEnum.D">
+        <i class="pi pi-times-circle" style="color: rgb(77, 78, 77)"></i>
+    </p>
+</ng-container>
